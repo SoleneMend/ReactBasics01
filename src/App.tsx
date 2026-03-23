@@ -1,6 +1,6 @@
 import "./App.css";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import NavBar from "./components/navbar";
 import PokemonCard from "./components/pokemonCards";
 
@@ -38,6 +38,10 @@ function App() {
   if (pokemon == null) {
     throw new Error("Invalid pokemon name");
   }
+
+  useEffect(() => {
+    alert("hello pokemon trainer :)");
+  }, []);
 
   return (
     <div>
