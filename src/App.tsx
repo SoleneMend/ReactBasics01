@@ -1,6 +1,7 @@
-import { useState } from "react";
 import "./App.css";
 
+import { useState } from "react";
+import NavBar from "./components/navbar";
 import PokemonCard from "./components/pokemonCards";
 
 const pokemonList = [
@@ -40,17 +41,7 @@ function App() {
 
   return (
     <div>
-      <nav>
-        {pokemonList.map((poke) => (
-          <button
-            type="button"
-            key={poke.name}
-            onClick={() => setPokemonName(poke.name)}
-          >
-            {poke.name}
-          </button>
-        ))}
-      </nav>
+      <NavBar setPokemonName={setPokemonName} pokemonList={pokemonList} />
       <PokemonCard pokemon={pokemon} />
     </div>
   );
